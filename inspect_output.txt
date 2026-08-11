@@ -1,0 +1,37 @@
+[Asset] type=Transform name=snow
+[Asset] type=Material name=light
+[Asset] type=Transform name=tree
+[Asset] type=MeshFilter name=tree
+[Asset] type=MeshFilter name=ground
+[Asset] type=GameObject name=snowflake.001
+[Asset] type=MeshRenderer name=ground
+[Asset] type=Transform name=ground
+[Asset] type=MeshRenderer name=snowflake.001
+[Asset] type=AnimationClip name=__preview__snowflake.001|snowflake.001|snowflake.001|snow|snowflake.001|snow
+[Asset] type=Material name=tree
+[Asset] type=Transform name=snowflake.001
+[Asset] type=AnimationClip name=snowflake.001|snowflake.001|snowflake.001|snow|snowflake.001|snow
+[Asset] type=GameObject name=snow
+[Asset] type=MeshFilter name=snowflake.001
+[Asset] type=Mesh name=ground
+[Asset] type=GameObject name=tree
+[Asset] type=Mesh name=tree
+[Asset] type=Mesh name=snowflake.001
+[Asset] type=MeshRenderer name=tree
+[Asset] type=GameObject name=ground
+--- Hierarchy ---
+snow
+  ground
+  snowflake.001
+  tree
+--- Renderers ---
+Renderer on 'ground':
+  slot[0] = tree | path=Assets/Scenes/textures/tree.mat | subAsset=False | shader=Universal Render Pipeline/Lit | baseMap=snow_tree_BaseColor
+  mesh=ground subMeshCount=1
+Renderer on 'snowflake.001':
+  slot[0] = light | path=Assets/Scenes/source/snow.fbx | subAsset=True | shader=Universal Render Pipeline/Lit | baseMap=none
+  slot[1] = base | path=Assets/Scenes/textures/base.mat | subAsset=False | shader=Universal Render Pipeline/Lit | baseMap=snow_ground_BaseColor
+  mesh=snowflake.001 subMeshCount=2
+Renderer on 'tree':
+  slot[0] = tree | path=Assets/Scenes/source/snow.fbx | subAsset=True | shader=Universal Render Pipeline/Lit | baseMap=none
+  mesh=tree subMeshCount=1
